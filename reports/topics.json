@@ -1,0 +1,10 @@
+[
+  {"topic": 2, "top_words": ["order", "delivery", "time", "cancelled", "date", "days", "deliver", "cancel", "delivered", "late"], "documents": 4548},
+  {"topic": 7, "top_words": ["meesho", "account", "orders", "problem", "use", "blocked", "don", "issue", "verification", "failed"], "documents": 3436},
+  {"topic": 4, "top_words": ["customer", "service", "care", "worst", "support", "poor", "issue", "pathetic", "contact", "response"], "documents": 3186},
+  {"topic": 5, "top_words": ["products", "quality", "don", "good", "price", "time", "worst", "cheap", "buy", "low"], "documents": 3127},
+  {"topic": 3, "top_words": ["product", "delivered", "wrong", "different", "ordered", "received", "exchange", "totally", "send", "completely"], "documents": 2919},
+  {"topic": 1, "top_words": ["refund", "money", "didn", "don", "fraud", "returned", "received", "got", "ordered", "worst"], "documents": 2193},
+  {"topic": 8, "top_words": ["return", "request", "pickup", "pick", "exchange", "item", "policy", "wrong", "picked", "cancelled"], "documents": 2039},
+  {"topic": 6, "top_words": ["bad", "experience", "service", "quality", "delivery", "really", "good", "application", "services", "shopping"], "documents": 1360}
+]
