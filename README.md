@@ -41,6 +41,10 @@ The screenshots below show the live dashboard's main sections. Open the [live da
 |---|---|
 | ![Model evaluation](doc/07-model-card.png) | ![Review data preview](doc/08-data-preview.png) |
 
+## Jupyter notebook
+
+The exploratory and model-development notebook is available here: [Meesho Review Intelligence notebook](Meesho_Review_Intelligence.ipynb). It documents the original full-dataset workflow. The deployed dashboard uses the smaller demo CSV in `data/sample_reviews.csv`.
+
 ## Project highlights
 
 - Review-data cleaning and validation.
@@ -136,6 +140,7 @@ Then open http://localhost:8501 in your browser.
 
 ```text
 app.py
+Meesho_Review_Intelligence.ipynb
 analytics/
   sentiment_model.py
   topics.py
