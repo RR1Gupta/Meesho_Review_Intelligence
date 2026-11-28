@@ -25,13 +25,15 @@ Open the [live dashboard](https://meeshoreviewintelligence.streamlit.app/) to ex
 
 The following screenshots show the project interface and dashboard views.
 
-| Project screenshot | Preview |
-|---|---|
-| Screenshot 1 | ![Project screenshot 1](doc/Screenshot%20(1435).png) |
-| Screenshot 2 | ![Project screenshot 2](doc/Screenshot%20(1436).png) |
-| Screenshot 3 | ![Project screenshot 3](doc/Screenshot%20(1437).png) |
-| Screenshot 4 | ![Project screenshot 4](doc/Screenshot%20(1438).png) |
-| Screenshot 5 | ![Project screenshot 5](doc/Screenshot%20(1439).png) |
+![Dashboard screenshot 1](doc/Screenshot%20(1435).png)
+
+![Dashboard screenshot 2](doc/Screenshot%20(1436).png)
+
+![Dashboard screenshot 3](doc/Screenshot%20(1437).png)
+
+![Dashboard screenshot 4](doc/Screenshot%20(1438).png)
+
+![Dashboard screenshot 5](doc/Screenshot%20(1439).png)
 
 ## Project highlights
 
