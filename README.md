@@ -60,7 +60,7 @@ python -m pytest -q
 streamlit run app.py
 ```
 
-The app looks for `data/Meesho.csv` first, then `data/sample_reviews.csv`. The full dataset and demo CSV are not distributed in this repository. The saved model and precomputed reports are included where available.
+The app looks for `data/Meesho.csv` first, then `data/sample_reviews.csv`. Neither CSV is currently in this repository; add a dataset only after confirming its redistribution permission. The precomputed metrics and topic reports are included. The saved `models/sentiment_model.joblib` binary is still missing, so the app will train a model from the CSV you provide.
 
 ## Limitations
 
