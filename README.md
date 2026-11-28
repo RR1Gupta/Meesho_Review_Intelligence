@@ -21,6 +21,18 @@ The Streamlit app includes the following sections:
 
 Open the [live dashboard](https://meeshoreviewintelligence.streamlit.app/) to explore the app.
 
+## Screenshots
+
+The following screenshots show the project interface and dashboard views.
+
+| Project screenshot | Preview |
+|---|---|
+| Screenshot 1 | ![Project screenshot 1](doc/Screenshot%20(1435).png) |
+| Screenshot 2 | ![Project screenshot 2](doc/Screenshot%20(1436).png) |
+| Screenshot 3 | ![Project screenshot 3](doc/Screenshot%20(1437).png) |
+| Screenshot 4 | ![Project screenshot 4](doc/Screenshot%20(1438).png) |
+| Screenshot 5 | ![Project screenshot 5](doc/Screenshot%20(1439).png) |
+
 ## Project highlights
 
 - Review-data cleaning and validation.
