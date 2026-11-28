@@ -23,17 +23,23 @@ Open the [live dashboard](https://meeshoreviewintelligence.streamlit.app/) to ex
 
 ## Screenshots
 
-The following screenshots show the project interface and dashboard views.
+The screenshots below show the live dashboard's main sections. Open the [live dashboard](https://meeshoreviewintelligence.streamlit.app/) to interact with the filters and charts.
 
-![Dashboard screenshot 1](doc/Screenshot%20(1435).png)
+| Overview | Trends |
+|---|---|
+| ![Dashboard overview](doc/01-overview.png) | ![Review trends](doc/02-trends.png) |
 
-![Dashboard screenshot 2](doc/Screenshot%20(1436).png)
+| Complaint analysis | Sentiment predictor |
+|---|---|
+| ![Complaint themes](doc/03-complaints.png) | ![Sentiment prediction](doc/04-sentiment-predictor.png) |
 
-![Dashboard screenshot 3](doc/Screenshot%20(1437).png)
+| Prediction explanation | Replies analysis |
+|---|---|
+| ![Sentiment explanation](doc/05-sentiment-explanation.png) | ![Company replies](doc/06-replies.png) |
 
-![Dashboard screenshot 4](doc/Screenshot%20(1438).png)
-
-![Dashboard screenshot 5](doc/Screenshot%20(1439).png)
+| Model card | Data preview |
+|---|---|
+| ![Model evaluation](doc/07-model-card.png) | ![Review data preview](doc/08-data-preview.png) |
 
 ## Project highlights
 
