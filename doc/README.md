@@ -1,5 +1,20 @@
-# Documentation
+# Project documentation
 
-This folder contains project documentation for the Meesho Review Intelligence project.
+Welcome to the documentation for **Meesho Review Intelligence**.
 
-Add design notes, setup guides, analysis notes, and other project documentation here.
+## What this project does
+
+This project analyses Google Play reviews of the Meesho shopping app. It combines data cleaning, exploratory analysis, complaint categorisation, sentiment classification, and an interactive Streamlit dashboard.
+
+## Documentation files
+
+- [Project overview](PROJECT_OVERVIEW.md) — purpose, workflow, dashboard sections, and technology stack.
+- [Dataset notes](DATASET_NOTES.md) — dataset scope, demo sample, and source/licensing caveats.
+
+## Screenshots
+
+The project screenshots are displayed in the main [README](../README.md#screenshots).
+
+## Run the project
+
+See the main [README](../README.md#run-locally) for installation, tests, and local launch instructions.
