@@ -123,13 +123,16 @@ with tabs[3]:
     review = st.text_area("Review text", value=examples.get(choice, ""), height=120)
     if st.button("Predict", type="primary", disabled=not review.strip()):
         out = predict_sentiment(model, review)
-        st.metric("Prediction", out["label"].title(), f"P(positive) = {out['positive_probability']:.2f}")
+        p = out["positive_probability"]
+        st.metric("Prediction", out["label"].title())
+        st.caption(f"P(positive) = {p:.2f}")
+        st.progress(min(max(p, 0.0), 1.0))
         why = explain_prediction(model, review)
         a, b = st.columns(2)
         a.write("**Pushed towards positive**")
-        a.write(why["positive"] or ["-"])
+        a.write("\n".join(f"- {w} (+{v:.2f})" for w, v in why["positive"]) or "-")
         b.write("**Pushed towards negative**")
-        b.write(why["negative"] or ["-"])
+        b.write("\n".join(f"- {w} ({v:.2f})" for w, v in why["negative"]) or "-")
     st.caption("The model predicts review tone, not product quality or sales.")
 with tabs[4]:
     rs = reply_stats(flt)
@@ -149,7 +152,8 @@ with tabs[5]:
         st.dataframe(pd.DataFrame(metrics["cv_comparison"]).round(4), use_container_width=True, hide_index=True)
         h, base = metrics["model_holdout"], metrics["baseline_holdout"]
         a, b, c = st.columns(3)
-        a.metric("Hold-out macro-F1", f"{h['macro_f1']:.3f}", f"baseline {base['macro_f1']:.3f}")
+        a.metric("Hold-out macro-F1", f"{h['macro_f1']:.3f}")
+        a.caption(f"Majority-class baseline: {base['macro_f1']:.3f}")
         b.metric("Accuracy", f"{h['accuracy']:.3f}")
         c.metric("ROC-AUC", f"{h.get('roc_auc', float('nan')):.3f}")
         st.warning("Labels come from star ratings; this measures agreement with rating-derived labels, not true satisfaction.")
