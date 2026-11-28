@@ -1,0 +1,22 @@
+{
+  "trained": true,
+  "task": "Binary sentiment: positive (4-5 stars) vs negative (1-2 stars); 3-star reviews excluded",
+  "rows_used": 34232,
+  "class_counts": {"negative": 22808, "positive": 11424},
+  "train_rows": 27385,
+  "test_rows": 6847,
+  "cv_folds": 5,
+  "best_C": 5.0,
+  "cv_comparison": [
+    {"model": "Majority-class baseline", "cv_macro_f1_mean": 0.39985974331913265, "cv_macro_f1_std": 0.000026302329693964},
+    {"model": "Complement Naive Bayes", "cv_macro_f1_mean": 0.9346079318781507, "cv_macro_f1_std": 0.004534178603143317},
+    {"model": "Linear SVM", "cv_macro_f1_mean": 0.9498229808596911, "cv_macro_f1_std": 0.003186198495333711},
+    {"model": "Logistic Regression (tuned)", "cv_macro_f1_mean": 0.9483733458805194, "cv_macro_f1_std": 0.002867106680135301}
+  ],
+  "baseline_holdout": {"accuracy": 0.6662772016941726, "macro_f1": 0.3998597598387238, "f1_negative": 0.7997195196774476, "f1_positive": 0.0, "confusion_matrix": [[4562, 0], [2285, 0]]},
+  "model_holdout": {"accuracy": 0.9586680297940704, "macro_f1": 0.953604407926155, "f1_negative": 0.9689318256669228, "f1_positive": 0.9382769901853871, "confusion_matrix": [[4413, 149], [134, 2151]], "roc_auc": 0.9881667317397933},
+  "temporal_check": {"ran": true, "cutoff": "2024-01-01", "train_rows": 19112, "test_rows": 15120, "metrics": {"accuracy": 0.9490079365079365, "macro_f1": 0.9489822906773455, "f1_negative": 0.9478384412421351, "f1_positive": 0.9501261401125558, "confusion_matrix": [[7005, 295], [476, 7344]], "roc_auc": 0.9853199821322216}},
+  "sklearn_version": "1.6.1",
+  "dataset_rows_clean": 35843,
+  "cleaning_report": {"rows_raw": 36000, "rows_invalid_removed": 0, "rows_duplicate_text_removed": 157, "rows_clean": 35843}
+}
