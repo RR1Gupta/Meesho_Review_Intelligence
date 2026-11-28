@@ -6,5 +6,5 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 .DS_Store
-# Full dataset is not redistributed
+# full source dataset is not redistributed
 data/Meesho.csv
