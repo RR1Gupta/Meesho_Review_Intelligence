@@ -1,86 +1,157 @@
 # Meesho Review Intelligence
 
-NLP analysis of ~36k Google Play reviews of the **Meesho shopping app**: complaint themes, rating trends, a sentiment classifier, and an interactive Streamlit dashboard.
+An NLP and data-analysis project that studies Google Play reviews of the Meesho shopping app. It explores rating and review trends, identifies common complaint themes, predicts review sentiment, and presents the results in an interactive Streamlit dashboard.
 
-**Live demo:** _add your Streamlit Community Cloud link here_
+**Live dashboard:** https://meeshoreviewintelligence.streamlit.app/  
+**Source code:** https://github.com/RR1Gupta/Meesho_Review_Intelligence
 
-![Overview](docs/overview.png)
-![Complaints](docs/complaints.png)
-![Sentiment predictor](docs/predictor.png)
+> **Demo note:** The deployed app currently uses a sample of approximately 5,995 reviews. Dashboard metrics therefore describe the demo sample and may differ from analysis performed on the full dataset.
 
-## What this project does
+## Dashboard
 
-1. **Cleans** raw review data (validation, timestamp conversion, duplicate-text removal, reply-latency features).
-2. **Explores** ratings, review length and trends over time (2018-2024).
-3. **Finds what unhappy users complain about** with a transparent keyword taxonomy, cross-checked by unsupervised topic discovery (NMF).
-4. **Trains a sentiment classifier** (negative vs positive) with a baseline, cross-validation across four models, a held-out test set and a time-based check.
-5. **Serves everything in a 7-tab Streamlit app**: Overview, Trends, Complaints, Sentiment Predictor (with word-level explanation), Replies, Model Card, Data.
+The Streamlit app includes the following sections:
 
-## Dataset
+- **Overview** — headline review and rating metrics.
+- **Trends** — rating and review patterns over time.
+- **Complaints** — common complaint categories and example reviews.
+- **Sentiment Predictor** — predicts whether review text is positive or negative.
+- **Replies** — explores company replies and response patterns.
+- **Model Card** — model evaluation metrics and cross-validation results.
+- **Data** — dataset and sample information.
 
-- **Content:** 36,000 Google Play reviews of the Meesho app (2018-09-14 to 2024-08-12): review text, 1-5 star score, upvotes, timestamps and the company's reply.
-- **Source:** _add where you got the file (link) and its licence here_.
-- **Cleaning:** 0 invalid rows and 157 duplicate review texts removed, leaving 35,843 reviews.
-- **In this repo:** `data/sample_reviews.csv`, a 6,000-review random sample, so the app works out of the box in demo mode. The full `Meesho.csv` is not included.
-- This is **app-review data**, not product listings or sales data.
+Open the [live dashboard](https://meeshoreviewintelligence.streamlit.app/) to explore the app.
 
-## Key findings (descriptive)
+## Project highlights
 
-- 63.6% of reviews are negative (1-2 stars) and 31.9% positive (4-5 stars); mean rating is 2.34.
-- The most common themes in negative reviews (keyword heuristic, a review can match several themes): **Refund & returns (59%)**, **Delivery & shipping (48%)**, **Customer support (37%)**.
-- Share of negative reviews by year: 2018: 44%, 2019: 40%, 2020: 49%, 2021: 74%, 2022: 82%, 2023: 83%, 2024: 47%. The swing may partly reflect how the reviews were collected, so treat it as descriptive.
-- The company replies to 96.9% of reviews, but the five most common reply templates make up 76% of all replies.
+- Review-data cleaning and validation.
+- Rating, review-volume, and time-based analysis.
+- Rule-based complaint categorisation, supported by topic discovery.
+- TF-IDF-based binary sentiment classification.
+- Model evaluation using cross-validation and a held-out test set.
+- Interactive visualisation with Streamlit and Plotly.
+- Automated tests with pytest and GitHub Actions.
 
-## Sentiment model
+## Dataset and usage notice
 
-- **Task:** positive (4-5 stars) vs negative (1-2 stars) on 34,232 reviews. 3-star reviews are excluded because they are genuinely mixed.
-- **Method:** TF-IDF (1-2 grams) fitted *inside* the pipeline, so cross-validation never leaks vocabulary. Stratified 80/20 split, 5-fold CV on the training part, evaluated with macro-F1 because the classes are imbalanced.
-- **Cross-validated macro-F1:** majority-class baseline 0.400, Complement Naive Bayes 0.935, Linear SVM 0.950, Logistic Regression (tuned) 0.948. Logistic Regression is used in the app because it gives probabilities and interpretable word weights.
-- **Hold-out result:** macro-F1 **0.954** (baseline 0.400), accuracy 0.959, ROC-AUC 0.988.
-- **Time-based check:** trained on reviews before 2024, tested on 2024 reviews: macro-F1 **0.949**.
-- **How to read the scores:** labels come from star ratings, so a high score shows the text mirrors the stars, not that true satisfaction is measured. The most confident mistakes are mostly sarcasm or star/text mismatches.
+The analysis was developed using a CSV named `Meesho.csv`, described in the project as containing approximately 36,000 Google Play reviews. The original GitHub repository URL and the dataset's redistribution licence have **not yet been verified**.
 
-## Project structure
+This repository also contains `data/sample_reviews.csv`, used by the deployed demo. Because the original source and licence have not been confirmed, do not assume that the dataset is licensed for reuse, redistribution, or commercial use. If you are the dataset owner or know its original source, please provide the source URL and licence so this section can be corrected.
 
-```
-app.py                         Streamlit dashboard (7 tabs)
-conftest.py                    lets pytest import the project packages
-utils/preprocess.py            validation and cleaning
-analytics/sentiment_model.py   training, CV, temporal check, explanations
-analytics/topics.py            complaint taxonomy and NMF topics
-analytics/trends.py            monthly/yearly trends, reply statistics
-tests/test_project.py          10 unit tests (run in GitHub Actions)
-models/sentiment_model.joblib  trained model
-reports/                       metrics.json, topics.json
-data/sample_reviews.csv        6,000-review demo sample
-.github/workflows/tests.yml    CI: install dependencies and run tests
-Dockerfile                     container for deployment
-```
+The full original `Meesho.csv` is not included. Review data is user-generated app feedback; this project does not contain Meesho sales, orders, customer account records, or live company data.
+
+## Model evaluation
+
+The project README's recorded evaluation reports:
+
+| Evaluation | Macro-F1 |
+|---|---:|
+| Majority-class baseline | 0.400 |
+| Complement Naive Bayes (cross-validation) | 0.935 |
+| Linear SVM (cross-validation) | 0.950 |
+| Tuned Logistic Regression (cross-validation) | 0.948 |
+| Held-out test set | **0.954** |
+| Time-based 2024 test | **0.949** |
+
+These are previously recorded project evaluation results. Refer to the model artefacts and `reports/` files in the repository for the evaluation outputs available in the current commit.
+
+**Important interpretation:** sentiment labels are derived from star ratings (4–5 stars as positive and 1–2 stars as negative; 3-star reviews are excluded). A strong score indicates that review text aligns with the rating-derived labels; it does not prove that the model measures a reviewer's true satisfaction.
+
+## Technology stack
+
+- Python
+- pandas
+- scikit-learn
+- Streamlit
+- Plotly
+- pytest
+- GitHub Actions
+- Docker
 
 ## Run locally
 
-```bash
-pip install -r requirements.txt
-python -m pytest -q
-streamlit run app.py
-```
+1. Clone the repository:
 
-The app uses `data/Meesho.csv` if you add the full file; otherwise it runs in demo mode on `data/sample_reviews.csv`. If the saved model was trained with a different scikit-learn version, the app refits it automatically on first load.
+   ```bash
+   git clone https://github.com/RR1Gupta/Meesho_Review_Intelligence.git
+   cd Meesho_Review_Intelligence
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Run the tests:
+
+   ```bash
+   python -m pytest -q
+   ```
+
+4. Start the dashboard:
+
+   ```bash
+   streamlit run app.py
+   ```
+
+The app is designed to use `data/Meesho.csv` when the full dataset is available and otherwise use `data/sample_reviews.csv` for demo mode.
 
 ## Run with Docker
 
+Build the image:
+
 ```bash
 docker build -t meesho-review-intelligence .
+```
+
+Run the container:
+
+```bash
 docker run -p 8501:8501 meesho-review-intelligence
 ```
 
+Then open http://localhost:8501 in your browser.
+
+## Repository structure
+
+```text
+app.py
+analytics/
+  sentiment_model.py
+  topics.py
+  trends.py
+conftest.py
+data/
+  sample_reviews.csv
+models/
+  sentiment_model.joblib
+reports/
+  metrics.json
+  topics.json
+tests/
+  test_project.py
+utils/
+  preprocess.py
+.github/
+  workflows/
+    tests.yml
+Dockerfile
+requirements.txt
+README.md
+```
+
+The list above describes the intended key project files; check the repository tree for the complete current contents.
+
 ## Limitations
 
-- Complaint themes come from a keyword taxonomy, not hand-labelled data, so some matches are noisy.
-- Reviews mix English and Hinglish; TF-IDF handles this approximately, and a multilingual transformer would likely do better.
-- Trends depend on how the reviews were collected.
-- Nothing here measures sales, demand, profit or live Meesho data.
+- Complaint categories use a keyword-based taxonomy and may include imperfect matches.
+- Topic discovery is exploratory and should not be treated as verified ground truth.
+- Reviews may contain Hinglish, spelling variations, sarcasm, or ambiguous wording.
+- Results depend on the dataset sample and collection method.
+- Historical review trends do not necessarily represent current customer experience.
+- This project is an independent educational analysis and is not affiliated with or endorsed by Meesho.
 
-## Tech stack
+## Author
 
-Python, pandas, scikit-learn, Plotly, Streamlit, pytest, GitHub Actions, Docker.
+**Riya Gupta**  
+GitHub: [RR1Gupta](https://github.com/RR1Gupta)
